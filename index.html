@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StrangeMC | Where Legends Are Born</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #071426;
+    border-bottom: 1px solid #087bff;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #16aaff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: radial-gradient(circle, #103c78, #050b18 70%);
+}
+
+.hero h1 {
+    font-size: 65px;
+    color: #20aaff;
+    text-shadow: 0 0 25px #008cff;
+}
+
+.hero p {
+    margin: 20px;
+    font-size: 20px;
+    color: #c6e8ff;
+}
+
+.ip {
+    background: #0c2342;
+    border: 1px solid #168dff;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 20px;
+    margin: 15px;
+}
+
+button, .btn {
+    background: #078cff;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 8px;
+}
+
+button:hover, .btn:hover {
+    background: #0055cc;
+    box-shadow: 0 0 20px #008cff;
+}
+
+section {
+    padding: 75px 10%;
+    text-align: center;
+}
+
+section h2 {
+    color: #20aaff;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #0b1d35;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #1266ad;
+    margin: 15px auto;
+    max-width: 600px;
+}
+
+footer {
+    background: #071426;
+    text-align: center;
+    padding: 25px;
+    color: #9bbbd7;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STRANGEMC</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#rules">Rules</a>
+        <a href="#discord">Discord</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>STRANGEMC</h1>
+    <p>WHERE LEGENDS ARE BORN</p>
+
+    <div class="ip" id="serverIP">strangemc.mchost.xyz</div>
+
+    <button onclick="copyIP()">COPY SERVER IP</button>
+
+    <a class="btn" href="https://discord.gg/NDF46ew8U" target="_blank">
+        JOIN DISCORD
+    </a>
+</div>
+
+<section id="about">
+    <h2>ABOUT STRANGEMC</h2>
+    <div class="card">
+        Welcome to StrangeMC! Enter the world of adventure,
+        build your empire, make friends and become a legend.
+    </div>
+</section>
+
+<section id="rules">
+    <h2>SERVER RULES</h2>
+    <div class="card">
+        Respect all players.<br><br>
+        No cheating or hacking.<br><br>
+        No abusing glitches.<br><br>
+        Follow staff instructions.
+    </div>
+</section>
+
+<section id="discord">
+    <h2>JOIN OUR COMMUNITY</h2>
+    <div class="card">
+        Join our Discord community and stay updated
+        with all StrangeMC announcements!
+        <br><br>
+        <a class="btn" href="https://discord.gg/NDF46ew8U" target="_blank">
+            JOIN DISCORD
+        </a>
+    </div>
+</section>
+
+<footer>
+    © 2026 StrangeMC. All Rights Reserved.
+    <br><br>
+    WHERE LEGENDS ARE BORN 💙
+</footer>
+
+<script>
+function copyIP() {
+    navigator.clipboard.writeText("strangemc.mchost.xyz");
+    alert("Server IP copied!");
+}
+</script>
+
+</body>
+</html>
