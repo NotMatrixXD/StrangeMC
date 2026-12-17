@@ -3,130 +3,306 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StrangeMC | Where Legends Are Born</title>
+<title>StrangeMC | God Edition</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+    --blue: #159cff;
+    --cyan: #00e5ff;
+    --dark: #030914;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    background: #050b18;
+    background: var(--dark);
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 50% 30%, #073d78 0%, transparent 55%),
+    linear-gradient(180deg, #06182f, #020611);
+    z-index: -3;
 }
 
 header {
+    height: 85px;
+    padding: 0 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    background: #071426;
-    border-bottom: 1px solid #087bff;
+    background: rgba(3,12,27,.85);
+    border-bottom: 1px solid #168dff55;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #16aaff;
+    font-family: Orbitron;
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--cyan);
+    text-shadow: 0 0 20px var(--blue);
 }
 
 nav a {
-    color: white;
     text-decoration: none;
-    margin-left: 20px;
+    color: #c9eaff;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
 }
 
 .hero {
-    min-height: 85vh;
+    min-height: 90vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    flex-direction: column;
     text-align: center;
-    padding: 25px;
-    background: radial-gradient(circle, #103c78, #050b18 70%);
+    position: relative;
+    overflow: hidden;
+    padding: 70px 20px;
 }
 
-.hero h1 {
-    font-size: 65px;
-    color: #20aaff;
-    text-shadow: 0 0 25px #008cff;
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #087fff;
+    filter: blur(150px);
+    opacity: .2;
 }
 
-.hero p {
-    margin: 20px;
-    font-size: 20px;
-    color: #c6e8ff;
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
-.ip {
-    background: #0c2342;
+.badge {
+    display: inline-block;
+    padding: 9px 18px;
     border: 1px solid #168dff;
-    padding: 15px 30px;
-    border-radius: 10px;
-    font-size: 20px;
-    margin: 15px;
-}
-
-button, .btn {
-    background: #078cff;
-    border: none;
-    padding: 14px 27px;
-    border-radius: 8px;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    text-decoration: none;
-    margin: 8px;
-}
-
-button:hover, .btn:hover {
-    background: #0055cc;
-    box-shadow: 0 0 20px #008cff;
-}
-
-section {
-    padding: 75px 10%;
-    text-align: center;
-}
-
-section h2 {
-    color: #20aaff;
-    font-size: 35px;
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 3px;
     margin-bottom: 25px;
 }
 
+h1 {
+    font-family: Orbitron;
+    font-size: clamp(42px, 9vw, 95px);
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+    0 0 15px #008cff,
+    0 0 40px #008cff,
+    0 0 80px #0055ff;
+}
+
+.subtitle {
+    color: #a8d9ff;
+    font-size: 18px;
+    letter-spacing: 5px;
+    margin-top: 18px;
+}
+
+.hero-buttons {
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 28px;
+    margin: 8px;
+    background: linear-gradient(135deg,#008cff,#0055ff);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    border: 1px solid #50baff;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #008cff;
+}
+
+.btn-outline {
+    background: transparent;
+}
+
+.blocks {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 70px;
+    position: relative;
+}
+
+.block {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg,#158bdb,#063c85);
+    border: 2px solid #49baff;
+    box-shadow: 0 0 25px #008cff88;
+    transform: rotate(45deg);
+    animation: float 3s infinite ease-in-out;
+}
+
+.block:nth-child(2) {
+    animation-delay: .5s;
+    background: linear-gradient(135deg,#00d5ff,#0756b5);
+}
+
+.block:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.block:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(45deg); }
+    50% { transform: translateY(-25px) rotate(55deg); }
+}
+
+section {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-family: Orbitron;
+    font-size: clamp(25px,5vw,42px);
+    color: var(--cyan);
+    margin-bottom: 18px;
+    text-shadow: 0 0 20px #008cff;
+}
+
+.section-desc {
+    color: #91b8d9;
+    margin-bottom: 45px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
 .card {
-    background: #0b1d35;
-    padding: 30px;
+    background: linear-gradient(145deg,#102d4d,#071426);
+    padding: 35px 25px;
+    border: 1px solid #168dff55;
     border-radius: 15px;
-    border: 1px solid #1266ad;
-    margin: 15px auto;
-    max-width: 600px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 30px #008cff33;
+}
+
+.card-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #4dbbff;
+    font-family: Orbitron;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #aac8e2;
+    line-height: 1.7;
+}
+
+.server-box {
+    max-width: 650px;
+    margin: auto;
+    background: linear-gradient(145deg,#102e50,#061326);
+    border: 1px solid #168dff;
+    border-radius: 18px;
+    padding: 40px 20px;
+    box-shadow: 0 0 40px #008cff22;
+}
+
+.ip {
+    font-family: Orbitron;
+    font-size: clamp(15px,3vw,22px);
+    color: var(--cyan);
+    margin: 25px 0;
+    word-break: break-word;
+}
+
+.status {
+    color: #ffcc55;
+    margin: 15px;
 }
 
 footer {
-    background: #071426;
+    background: #020813;
+    padding: 40px 15px;
     text-align: center;
-    padding: 25px;
-    color: #9bbbd7;
+    border-top: 1px solid #168dff44;
+    color: #8eafd0;
 }
 
-@media(max-width: 600px) {
+footer strong {
+    color: var(--cyan);
+}
+
+@media(max-width:700px) {
     header {
+        height: auto;
+        padding: 20px;
         flex-direction: column;
-        gap: 15px;
+        gap: 20px;
     }
 
     nav a {
         margin: 7px;
+        font-size: 12px;
     }
 
-    .hero h1 {
-        font-size: 42px;
+    section {
+        padding: 75px 6%;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 3px;
     }
 }
 </style>
@@ -136,68 +312,213 @@ footer {
 
 <header>
     <div class="logo">STRANGEMC</div>
+
     <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#rules">Rules</a>
-        <a href="#discord">Discord</a>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#gamemodes">GAMEMODES</a>
+        <a href="#server">SERVER</a>
+        <a href="#discord">DISCORD</a>
     </nav>
 </header>
 
+<!-- HERO -->
+
 <div class="hero" id="home">
-    <h1>STRANGEMC</h1>
-    <p>WHERE LEGENDS ARE BORN</p>
+    <div class="hero-content">
 
-    <div class="ip" id="serverIP">strangemc.mchost.xyz</div>
+        <div class="badge">✦ WELCOME TO THE NETWORK ✦</div>
 
-    <button onclick="copyIP()">COPY SERVER IP</button>
+        <h1>STRANGEMC</h1>
 
-    <a class="btn" href="https://discord.gg/NDF46ew8U" target="_blank">
-        JOIN DISCORD
-    </a>
+        <p class="subtitle">
+            WHERE LEGENDS ARE BORN
+        </p>
+
+        <div class="hero-buttons">
+            <button class="btn" onclick="copyIP()">
+                COPY SERVER IP
+            </button>
+
+            <a class="btn btn-outline"
+            href="https://discord.gg/NDF46ew8U"
+            target="_blank">
+                JOIN DISCORD
+            </a>
+        </div>
+
+        <div class="blocks">
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+
+    </div>
 </div>
 
+<!-- ABOUT -->
+
 <section id="about">
-    <h2>ABOUT STRANGEMC</h2>
-    <div class="card">
-        Welcome to StrangeMC! Enter the world of adventure,
-        build your empire, make friends and become a legend.
+    <h2 class="section-title">WELCOME TO STRANGEMC</h2>
+
+    <p class="section-desc">
+        Your adventure. Your kingdom. Your legend.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">⚔️</div>
+            <h3>EPIC BATTLES</h3>
+            <p>Challenge other players and prove your skills.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💎</div>
+            <h3>BUILD YOUR EMPIRE</h3>
+            <p>Create your own journey and become powerful.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👑</div>
+            <h3>BE A LEGEND</h3>
+            <p>Make your name unforgettable in StrangeMC.</p>
+        </div>
+
     </div>
 </section>
 
-<section id="rules">
-    <h2>SERVER RULES</h2>
-    <div class="card">
-        Respect all players.<br><br>
-        No cheating or hacking.<br><br>
-        No abusing glitches.<br><br>
-        Follow staff instructions.
+<!-- GAMEMODES -->
+
+<section id="gamemodes">
+    <h2 class="section-title">OUR GAMEMODES</h2>
+
+    <p class="section-desc">
+        Discover your next adventure.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">🩸</div>
+            <h3>LIFESTEAL</h3>
+            <p>Fight, survive and build your reputation.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌍</div>
+            <h3>SURVIVAL</h3>
+            <p>Explore the world and create your own kingdom.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>ADVENTURE</h3>
+            <p>Discover new challenges and experiences.</p>
+        </div>
+
     </div>
 </section>
+
+<!-- SERVER -->
+
+<section id="server">
+    <h2 class="section-title">JOIN THE SERVER</h2>
+
+    <p class="section-desc">
+        Your next adventure is waiting.
+    </p>
+
+    <div class="server-box">
+
+        <h3>STRANGEMC NETWORK</h3>
+
+        <div class="ip" id="serverIP">
+            strangemc.mchost.xyz
+        </div>
+
+        <div class="status" id="status">
+            Checking server status...
+        </div>
+
+        <div id="players">
+            Players: Loading...
+        </div>
+
+        <br>
+
+        <button class="btn" onclick="copyIP()">
+            COPY IP
+        </button>
+
+    </div>
+</section>
+
+<!-- DISCORD -->
 
 <section id="discord">
-    <h2>JOIN OUR COMMUNITY</h2>
-    <div class="card">
-        Join our Discord community and stay updated
-        with all StrangeMC announcements!
-        <br><br>
-        <a class="btn" href="https://discord.gg/NDF46ew8U" target="_blank">
-            JOIN DISCORD
-        </a>
-    </div>
+    <h2 class="section-title">JOIN OUR COMMUNITY</h2>
+
+    <p class="section-desc">
+        Meet players, get updates and become part of StrangeMC.
+    </p>
+
+    <a class="btn"
+    href="https://discord.gg/NDF46ew8U"
+    target="_blank">
+        JOIN STRANGEMC DISCORD
+    </a>
 </section>
 
 <footer>
+    <strong>STRANGEMC</strong>
+
+    <p>WHERE LEGENDS ARE BORN</p>
+
+    <br>
+
     © 2026 StrangeMC. All Rights Reserved.
-    <br><br>
-    WHERE LEGENDS ARE BORN 💙
 </footer>
 
 <script>
+const IP = "strangemc.mchost.xyz";
+
 function copyIP() {
-    navigator.clipboard.writeText("strangemc.mchost.xyz");
-    alert("Server IP copied!");
+    navigator.clipboard.writeText(IP)
+    .then(() => alert("StrangeMC IP Copied! 💙"))
+    .catch(() => alert("Server IP: " + IP));
 }
+
+async function getStatus() {
+    const status = document.getElementById("status");
+    const players = document.getElementById("players");
+
+    try {
+        const response = await fetch(
+            "https://api.mcsrvstat.us/3/" + IP
+        );
+
+        const data = await response.json();
+
+        if (data.online) {
+            status.innerHTML = "🟢 SERVER ONLINE";
+            players.innerHTML =
+                "Players: " + data.players.online +
+                " / " + data.players.max;
+        } else {
+            status.innerHTML = "🔴 SERVER OFFLINE";
+            players.innerHTML = "Players: 0";
+        }
+
+    } catch (error) {
+        status.innerHTML = "⚪ STATUS UNAVAILABLE";
+        players.innerHTML = "Player count unavailable";
+    }
+}
+
+getStatus();
+setInterval(getStatus, 60000);
 </script>
 
 </body>
